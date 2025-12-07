@@ -1,0 +1,130 @@
+#include <LiquidCrystal_I2C.h>
+#include <Wire.h>
+#include <Servo.h>
+
+LiquidCrystal_I2C lcd(0x27, 16, 2);
+
+Servo myServo;
+const int SERVO_REST = 0;
+const int SERVO_TRIGGER = 90;
+const int servoPin = 7; // changed to pin 7
+
+const int trigA = 9;
+const int echoA = 8;
+
+const int trigB = 12;
+const int echoB = 11;
+
+const int ledPin = 6; 
+
+const int buzzerPin = 5; 
+
+unsigned long totalSeconds = 60*60;
+unsigned long previousMillis = 0;
+const unsigned long interval = 1000;
+
+enum LCDMode { TIMER, MESSAGE };
+LCDMode lcdMode = TIMER;
+
+void setup() {
+  lcd.init();
+  lcd.backlight();
+
+  lcd.setCursor(0,0);
+  lcd.print("Countdown Timer");
+
+  Serial.begin(9600);
+
+  myServo.attach(servoPin);
+  myServo.write(SERVO_REST);
+
+  pinMode(trigA, OUTPUT);
+  pinMode(echoA, INPUT);
+
+  pinMode(trigB, OUTPUT);
+  pinMode(echoB, INPUT);
+
+  pinMode(ledPin, OUTPUT);
+
+  pinMode(buzzerPin, OUTPUT);
+}
+
+float readDistance(int trigPin, int echoPin) {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+
+  long duration = pulseIn(echoPin, HIGH, 30000); 
+  return duration * 0.0343 / 2;
+}
+
+void loop() {
+
+  float distanceA = readDistance(trigA, echoA);
+  float distanceB = readDistance(trigB, echoB);
+
+  Serial.print("Sensor A: ");
+  Serial.print(distanceA);
+  Serial.print(" cm  |  Sensor B: ");
+  Serial.print(distanceB);
+  Serial.println(" cm");
+
+  if (distanceA > 0 && distanceA <= 15) {
+    myServo.write(SERVO_TRIGGER);
+    delay(300);
+    myServo.write(SERVO_REST);
+    delay(300);
+  }
+
+  if (distanceB > 10) {
+
+    tone(buzzerPin, 50); 
+    digitalWrite(ledPin, HIGH);
+    delay(200);
+    digitalWrite(ledPin, LOW);
+    delay(200);
+
+      if(lcdMode != MESSAGE) {
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("GO BACK TO WORK");
+      lcdMode = MESSAGE;
+    }
+  } else {
+        noTone(buzzerPin);
+    if(lcdMode != TIMER) {
+      lcd.clear();
+      lcd.setCursor(0,0);
+      lcd.print("Countdown Timer");
+      lcdMode = TIMER;
+    }
+
+    unsigned long currentMillis = millis();
+    if(currentMillis - previousMillis >= interval && totalSeconds > 0) {
+      previousMillis = currentMillis;
+      totalSeconds--;
+
+      int minutes = totalSeconds / 60;
+      int seconds = totalSeconds % 60;
+
+      lcd.setCursor(0,1); // second row
+      if(minutes < 10) lcd.print("0");
+      lcd.print(minutes);
+      lcd.print(":");
+      if(seconds < 10) lcd.print("0");
+      lcd.print(seconds);
+    }
+
+      if(totalSeconds == 0) {
+      lcd.setCursor(0,1);
+      lcd.print("00:00          ");
+      lcd.setCursor(0,1);
+      lcd.print("Time's up!");
+    }
+  }
+
+  delay(100);
+}
