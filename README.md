@@ -1,5 +1,7 @@
 # Proiect-PoliHack
-primul nostru proiect realizat la polihack, FocusBuddy.
-Una din cele mai mari probleme ale tinerilor in ziua de azi este lipsa de concentrare. Ni se intampla tuturor ca atunci cand ne apucam de un proiect/tema sa fim distrasi de telefonul mobil. FocusBuddy este un device care isi ajuta utilizatorii sa se concentreze pe task-urile lor. 
-O data ce este pornit si utilizatorul isi pune telefonul, un timer prestabilit incepe sa numere, timp in care trebuie sa se focuseze pe proiectul sau. Daca are intentia de a isi lua telefonul, un prim sistem care il va opri este un "spanker", 
-un brat customizabil care ii da peste mana, cum ar fi un plici de muste. Daca totusi reuseste sa il ia, alarma se va declansa, lasandu-l doar cu optiunea de a il pune inapoi pentru a scapa de sunet. Dupa ce timerul se termina, utilizatorul isi poate lua telefonul inapoi.
+
+Our first project at PoliHack: **FocusBuddy**.
+
+One of the biggest challenges young people face today is staying focused. When we sit down to work on a project or assignment, it’s easy to get distracted by our phones. FocusBuddy is a device designed to help users stay focused on the task at hand.
+
+Once the device is switched on and the user places their phone inside, a preset timer begins. During this time, they’re encouraged to concentrate on their work. If they try to take their phone, a customizable arm—nicknamed the “spanker”—gently taps their hand, much like a fly swatter. If they still manage to grab the phone, an alarm sounds and continues until they put it back. When the timer runs out, they can retrieve their phone.
